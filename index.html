@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Этюды с сыром | Сезонное меню коктейлей | Ресторан Сырзавод, Завидово</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: #fef7e8;
+            color: #2c2418;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* обертка */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* хедер */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #e5cfb3;
+            padding-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            letter-spacing: -0.5px;
+            font-weight: 600;
+            color: #b45f2b;
+        }
+
+        .header h1 span {
+            font-weight: 300;
+            color: #8b5a2b;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-top: 0.8rem;
+            color: #5a3e28;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sub {
+            font-style: italic;
+            margin-top: 1rem;
+            color: #9b7b5c;
+        }
+
+        /* два раздела */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            border-left: 6px solid #c57f3a;
+            padding-left: 1rem;
+            margin-bottom: 1.8rem;
+            color: #3e2a1f;
+        }
+
+        /* сетка карточек */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* карточка */
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0e0cc;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-img {
+            background: #f1e2d0;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background-image: radial-gradient(circle at 10% 20%, rgba(235, 205, 167, 0.3) 2%, transparent 2.5%);
+            background-size: 20px 20px;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #b45f2b;
+        }
+
+        .card-sub {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #bb8a63;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #4a3a28;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .btn {
+            background: #e7d7c4;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #5e3e24;
+            cursor: pointer;
+            transition: 0.2s;
+            align-self: flex-start;
+            margin-top: auto;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #dbbf9e;
+            color: #2f241a;
+        }
+
+        /* модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fffcf5;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #b58b64;
+            transition: 0.1s;
+        }
+
+        .close-modal:hover {
+            color: #8b4a1c;
+        }
+
+        .modal-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #a2521a;
+        }
+
+        .modal-sub {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #ac8a62;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #eedbc8;
+            padding-bottom: 0.5rem;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #6c4a2c;
+        }
+
+        .modal-section p {
+            font-size: 0.95rem;
+            color: #2e2a24;
+            line-height: 1.45;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .ingredients-list li {
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .ingredients-list li strong {
+            min-width: 100px;
+            font-weight: 600;
+            color: #a8652c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5cfb3;
+            font-size: 0.8rem;
+            color: #a28362;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Этюды с сыром <span>| сезонное меню</span></h1>
+        <p>Семь коктейлей — семь великих имён. Писатели, художники, актёры, музыка. Аперитивы и дижестивы из свежих продуктов Тверских садов и итальянскими нотами.</p>
+        <div class="sub">Ресторан «Сырзавод» • Курорт Завидово</div>
+    </div>
+
+    <!-- АПЕРИТИВЫ -->
+    <div class="section">
+        <div class="section-title">Аперитивы</div>
+        <div class="cards-grid">
+            <!-- карточка 1: Ветер -->
+            <div class="card">
+                <div class="card-img">🍃</div>
+                <div class="card-content">
+                    <div class="card-title">Ветер</div>
+                    <div class="card-sub">Марчелло Мастроянни</div>
+                    <div class="card-desc">Граппа, мёд, ромашка, липа, лайм, белок, белый виноград. Лёгкость итальянского кино.</div>
+                    <button class="btn" data-modal="modal-wind">Подробнее</button>
+                </div>
+            </div>
+            <!-- Клубничная симфония -->
+            <div class="card">
+                <div class="card-img">🍓</div>
+                <div class="card-content">
+                    <div class="card-title">Клубничная симфония</div>
+                    <div class="card-sub">Джоаккино Россини</div>
+                    <div class="card-desc">Игристое, пюре клубники, ликёр «Есино», свежая клубника. Яркая увертюра к вечеру.</div>
+                    <button class="btn" data-modal="modal-rossini">Подробнее</button>
+                </div>
+            </div>
+            <!-- Сад Далиды -->
+            <div class="card">
+                <div class="card-img">🍑🍈</div>
+                <div class="card-content">
+                    <div class="card-title">Сад Далиды</div>
+                    <div class="card-sub">певица Далида</div>
+                    <div class="card-desc">Совиньон, саке, персик, дыня, бузина, игристое, мускатный виноград.</div>
+                    <button class="btn" data-modal="modal-dalida">Подробнее</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДИЖЕСТИВЫ -->
+    <div class="section">
+        <div class="section-title">Дижестивы</div>
+        <div class="cards-grid">
+            <!-- Четыре стихии -->
+            <div class="card">
+                <div class="card-img">🔥💧🌍🌬️</div>
+                <div class="card-content">
+                    <div class="card-title">Четыре стихии</div>
+                    <div class="card-sub">Леонардо да Винчи</div>
+                    <div class="card-desc">Кальвадос, коньяк, портвейн, вермут россо, биттер, апельсиновое желе.</div>
+                    <button class="btn" data-modal="modal-elements">Подробнее</button>
+                </div>
+            </div>
+            <!-- Сицилия -->
+            <div class="card">
+                <div class="card-img">🍒🍊</div>
+                <div class="card-content">
+                    <div class="card-title">Сицилия</div>
+                    <div class="card-sub">Луиджи Пиранделло</div>
+                    <div class="card-desc">Вишнёвая настойка, пюре красного апельсина, клюква, корица, тонка, апероль б/а, розмарин.</div>
+                    <button class="btn" data-modal="modal-sicilia">Подробнее</button>
+                </div>
+            </div>
+            <!-- Жёлтый дом -->
+            <div class="card">
+                <div class="card-img">🍋🍊</div>
+                <div class="card-content">
+                    <div class="card-title">Жёлтый дом</div>
+                    <div class="card-sub">Винсент Ван Гог</div>
+                    <div class="card-desc">Джин мандарин, трипл танжерин, юдзу, свежий лимон. Солнечный и дерзкий.</div>
+                    <button class="btn" data-modal="modal-vangogh">Подробнее</button>
+                </div>
+            </div>
+            <!-- Сладкая жизнь -->
+            <div class="card">
+                <div class="card-img">🍫☕</div>
+                <div class="card-content">
+                    <div class="card-title">Сладкая жизнь</div>
+                    <div class="card-sub">Федерико Феллини</div>
+                    <div class="card-desc">Полуфабрикат тирамису (маскарпоне, кофе, ликёр, яйцо, сахар). Шот-десерт.</div>
+                    <button class="btn" data-modal="modal-dolce">Подробнее</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        Ресторан «Сырзавод» • Курорт Завидово • Сезонное предложение бара «Этюды с сыром»<br>
+        Вдохновение великих — в каждом глотке.
+    </footer>
+</div>
+
+<!-- Модальные окна (каждое уникальное) -->
+<!-- Ветер -->
+<div id="modal-wind" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-title">Ветер</div>
+        <div class="modal-sub">Посвящение Марчелло Мастроянни</div>
+        <div class="modal-section">
+            <h4>Состав</h4>
+            <ul class="ingredients-list">
+                <li><strong>Водка виноградная Фриулана</strong> 50 мл</li>
+                <li><strong>Фреш лайма ПФ</strong> 25 мл</li>
+                <li><strong>Мёд бар</strong> 15 г</li>
+                <li><strong>Настой ромашка-липа ПФ</strong> 15 мл</li>
+                <li><strong>Белок пастеризованный</strong> 10 мл</li>
+                <li><strong>Виноград белый</strong> 10 г, цветы ромашки</li>
+            </ul>
+        </div>
+        <div class="modal-section">
+            <h4>Сторителлинг</h4>
+            <p>Марчелло Мастроянни — актёр, умевший быть лёгким и глубоким. «Ветер» пьётся не спеша, как итальянское кино 1960-х. Белок создаёт пенную шапку — облака над Тосканой, а виноград — сладкий финал хорошего дня. Аперитив для мечтателей.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Клубничная симфония -->
+<div id="modal-rossini" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-title">Клубничная симфония</div>
+        <div class="modal-sub">Джоаккино Россини</div>
+        <div class="modal-section">
+            <h4>Состав</h4>
+            <ul class="ingredients-list">
+                <li><strong>Игристое вино Хаус</strong> 100 мл</li>
+                <li><strong>Пюре клубники</strong> 60 г</li>
+                <li><strong>Ликёр Есино клубника</strong> 20 мл</li>
+                <li><strong>Клубника (половинка)</strong> 10 г</li>
+            </ul>
+        </div>
+        <div class="modal-section">
+            <h4>Сторителлинг</h4>
+            <p>«Есть, любить, петь и переваривать — четыре акта оперы жизни», — говорил Россини. Клубничная симфония звучит как увертюра — яркая, сочная, без пауз. Идеальный аперитив в паре с сыром «Капризе».</p>
+        </div>
+    </div>
+</div>
+
+<!-- Сад Далиды -->
+<div id="modal-dalida" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-title">Сад Далиды</div>
+        <div class="modal-sub">певица Далида</div>
+        <div class="modal-section">
+            <h4>Состав</h4>
+            <ul class="ingredients-list">
+                <li><strong>Полуфабрикат Совиньен ПФ</strong> 100 мл</li>
+                <li><strong>Игристое вино Хаус</strong> 60 мл</li>
+                <li><strong>Виноград мускат</strong> 10 г</li>
+            </ul>
+            <p style="margin-top:8px"><em>ПФ Совиньен: вино, саке, ликёр бузины, персиковый, граппа, дыня, кордиал.</em></p>
+        </div>
+        <div class="modal-section">
+            <h4>Сторителлинг</h4>
+            <p>Голос Далиды звучал как летний полдень на Средиземном море. «Сад Далиды» — это песня о любви, фруктовая и воздушная. Спритц, который поднимает настроение с первых нот.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Четыре стихии -->
+<div id="modal-elements" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-title">Четыре стихии</div>
+        <div class="modal-sub">Леонардо да Винчи</div>
+        <div class="modal-section">
+            <h4>Состав</h4>
+            <ul class="ingredients-list">
+                <li><strong>Кальвадос Файн Гийом</strong> 20 мл</li>
+                <li><strong>Коньяк Курвуазье ВС</strong> 20 мл</li>
+                <li><strong>Портвейн Алушта красный</strong> 20 мл</li>
+                <li><strong>Вермут Перлино россо</strong> 20 мл</li>
+                <li><strong>Биттер (2 капли)</strong> 1 мл</li>
+                <li><strong>Желе Апельсин красный</strong> 85 г (кубик)</li>
+            </ul>
+        </div>
+        <div class="modal-section">
+            <h4>Сторителлинг</h4>
+            <p>Земля, вода, огонь и воздух в одном бокале. Как Леонардо да Винчи — на первый взгляд несовместимые вещи соединяются в гениальном единстве. Дижестив для тех, кто любит разгадывать загадки.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Сицилия -->
+<div id="modal-sicilia" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-title">Сицилия</div>
+        <div class="modal-sub">Луиджи Пиранделло</div>
+        <div class="modal-section">
+            <h4>Состав</h4>
+            <ul class="ingredients-list">
+                <li><strong>Полуфабрикат Сицилия ПФ</strong> 60 мл</li>
+                <li><strong>Игристое розе</strong> 100 мл</li>
+                <li><strong>Желе красный апельсин</strong> 1 шт</li>
+                <li><strong>Розмарин свежий</strong> 3 г</li>
+            </ul>
+            <p><em>ПФ Сицилия: вишнёвая настойка, пюре красного апельсина, клюквенный морс, корица, бобы тонка, агар, безалкогольный апероль.</em></p>
+        </div>
+        <div class="modal-section">
+            <h4>Сторителлинг</h4>
+            <p>Сицилия глазами писателя Пиранделло: пряная, сложная, с кислинкой, но очень честная. Рубиновый цвет как закат над Этной. Розмарин добавляет аромат средиземноморских холмов.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Жёлтый дом -->
+<div id="modal-vangogh" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-title">Жёлтый дом</div>
+        <div class="modal-sub">Винсент Ван Гог</div>
+        <div class="modal-section">
+            <h4>Состав</h4>
+            <ul class="ingredients-list">
+                <li><strong>Джин Хопперс мандарин</strong> 700 мл (в ПФ)</li>
+                <li><strong>Цедра лимона</strong> 120 г</li>
+                <li><strong>Ликёр Трипл Танжерин</strong> 150 мл</li>
+                <li><strong>Фреш лимона ПФ</strong> 400 мл</li>
+                <li><strong>Ликёр Чиёмусуби Ультра Юдзу</strong> 120 мл</li>
+            </ul>
+            <p><em>Готовится как настойка на джине с цедрой, смешивается с ликёрами и фрешем.</em></p>
+        </div>
+        <div class="modal-section">
+            <h4>Сторителлинг</h4>
+            <p>Лимон, мандарин, юдзу — чистое солнце в бокале. Как «Подсолнухи» и «Звёздная ночь» — яркий цвет и сильное чувство. Подаётся без льда, чтобы цвет сиял. Дижестив для смелых натур.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Сладкая жизнь -->
+<div id="modal-dolce" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-title">Сладкая жизнь</div>
+        <div class="modal-sub">Федерико Феллини</div>
+        <div class="modal-section">
+            <h4>Состав</h4>
+            <ul class="ingredients-list">
+                <li><strong>Полуфабрикат Тирамису ПФ</strong> 50 мл</li>
+            </ul>
+            <p><em>Тирамису пф: маскарпоне, кофе, ликёр, сахар, яйцо (пастеризованное). Плотная десертная текстура.</em></p>
+        </div>
+        <div class="modal-section">
+            <h4>Сторителлинг</h4>
+            <p>«La Dolce Vita» в одном глотке. Пьётся стоя у барной стойки, как в культовом фильме — красиво, немного грустно и очень по-итальянски. Идеальный финиш вечера с сырной тарелкой.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // открытие модального окна по кнопке
+    const btns = document.querySelectorAll('.btn');
+    const modals = document.querySelectorAll('.modal');
+
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.add('active');
+    }
+
+    function closeModal(modal) {
+        modal.classList.remove('active');
+    }
+
+    btns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const modalId = btn.getAttribute('data-modal');
+            if (modalId) openModal(modalId);
+        });
+    });
+
+    // закрытие по крестику
+    const closeBtns = document.querySelectorAll('.close-modal');
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const modal = btn.closest('.modal');
+            if (modal) closeModal(modal);
+        });
+    });
+
+    // закрытие по клику вне окна
+    modals.forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal(modal);
+        });
+    });
+
+    // закрытие по Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            modals.forEach(modal => {
+                if (modal.classList.contains('active')) closeModal(modal);
+            });
+        }
+    });
+</script>
+</body>
+</html>
